@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CREAM - Tienda</title>
+  <link rel="stylesheet" href="CSS NUEVO.css" />
+</head>
+<body>
+  <!-- ENCABEZADO -->
+  <header>
+    <div class="logo">
+      <img src="CREAM LOo.jpg" alt="CREAM LOo">
+
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#">Inicio</a></li>
+        <li><a href="#">Productos</a></li>
+        <li><a href="#">Ofertas</a></li>
+        <li><a href="#">Contáctanos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- BANNER -->
+  <section class="banner">
+    <img src="BANNER CREAM.png" alt="BANNER CREAM" class="banner-img">
+  </section>
+
+  <!-- PRODUCTOS -->
+  <section class="productos">
+    <h2>Nuestros Productos</h2>
+    <div class="carousel">
+      <div class="slides">
+        <div class="producto">
+          <h3>Producto 1</h3>
+          <img src="producto 1.jpg" alt="Producto 1">
+          <p class="precio">$50.000</p>
+        </div>
+        <div class="producto">
+          <h3>Producto 2</h3>
+          <img src="producto 2.jpg" alt="Producto 2">
+          <p class="precio">$70.000</p>
+        </div>
+        <div class="producto">
+          <h3>Producto 3</h3>
+          <img src="producto 3.jpg" alt="Producto 3">
+          <p class="precio">$120.000</p>
+        </div>
+      </div>
+
+      <div class="dots">
+        <span class="dot active" onclick="showSlide(0)"></span>
+        <span class="dot" onclick="showSlide(1)"></span>
+        <span class="dot" onclick="showSlide(2)"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO -->
+  <section class="video">
+    <h2>Video CREAM</h2>
+    <video controls width="400">
+      <source src="cream.mp4" type="video/mp4">
+      Tu navegador no soporta el video.
+    </video>
+  </section>
+
+  <!-- FORMULARIO DE COMPRA -->
+  <section class="formulario-compra">
+    <h2>Realiza tu pedido</h2>
+    <form action="#" method="post">
+      <label for="nombre">Nombre completo:</label>
+      <input type="text" id="nombre" name="nombre" required>
+
+      <label for="correo">Correo electrónico:</label>
+      <input type="email" id="correo" name="correo" required>
+
+      <label for="producto">Selecciona un producto:</label>
+      <select id="producto" name="producto" required>
+        <option value="">-- Elige un producto --</option>
+        <option value="producto1">Producto 1 - $50.000</option>
+        <option value="producto2">Producto 2 - $70.000</option>
+        <option value="producto3">Producto 3 - $120.000</option>
+      </select>
+
+      <label for="cantidad">Cantidad:</label>
+      <input type="number" id="cantidad" name="cantidad" min="1" value="1" required>
+
+      <label for="direccion">Dirección de entrega:</label>
+      <textarea id="direccion" name="direccion" rows="3" required></textarea>
+
+      <button type="submit">Enviar pedido</button>
+    </form>
+  </section>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    <p>© 2025 CREAM. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- SCRIPT DEL CARRUSEL -->
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelector('.slides');
+    const dots = document.querySelectorAll('.dot');
+
+    function showSlide(index) {
+      currentSlide = index;
+      slides.style.transform = `translateX(-${index * 100}%)`;
+      dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+    }
+
+    setInterval(() => {
+      currentSlide = (currentSlide + 1) % 3;
+      showSlide(currentSlide);
+    }, 4000);
+  </script>
+</body>
+</html>
